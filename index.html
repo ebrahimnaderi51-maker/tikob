@@ -79,12 +79,16 @@
   details[open] summary { margin-bottom: 10px; }
   .reset { font: inherit; font-size: .85rem; background: none; border: none; color: var(--accent); cursor: pointer; padding: 6px 0; margin-top: 4px; }
   .err { color: var(--warn); font-size: .9rem; }
+  .brand { margin: 0; font-size: .85rem; font-weight: 600; color: var(--accent); }
+  .foot { display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--muted); font-size: .85rem; padding-top: 6px; }
+  .foot a { color: var(--accent); text-decoration: none; }
   .share { width: 100%; font: inherit; font-weight: 600; color: var(--accent-ink); background: var(--accent); border: none; border-radius: 8px; padding: 12px; cursor: pointer; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <p class="brand">ماشین‌سازی نادری</p>
     <h1>تقسیم تایکوب</h1>
     <p class="sub">تعداد دندانه یا شیار را بزن، دور و سوراخ را بگیر.</p>
   </header>
@@ -123,6 +127,12 @@
     <button type="button" class="share" id="share">ارسال برنامه به دوستان</button>
     <p class="hint" id="shareMsg" hidden></p>
   </section>
+
+  <footer class="foot">
+    <span>ماشین‌سازی نادری</span>
+    <a href="https://naderi.co" target="_blank" rel="noopener" dir="ltr">naderi.co</a>
+    <a href="https://instagram.com/naderimachine" target="_blank" rel="noopener" dir="ltr">instagram.com/naderimachine</a>
+  </footer>
 </div>
 
 <script>
@@ -269,11 +279,12 @@
   function say(t) { msg.textContent = t; msg.hidden = false; }
   btn.addEventListener("click", function () {
     var url = location.href.split("#")[0];
+    var text = "تقسیم تایکوب، ساخته ماشین‌سازی نادری. دور و سوراخ صفحه تقسیم را حساب می‌کند.\nنصب برنامه: " + url + "\nسایت: naderi.co\nاینستاگرام: instagram.com/naderimachine";
     if (navigator.share) {
-      navigator.share({ title: "تقسیم تایکوب", text: "برنامه تقسیم تایکوب: دور و سوراخ صفحه تقسیم را حساب می‌کند", url: url }).catch(function () {});
+      navigator.share({ title: "تقسیم تایکوب", text: text }).catch(function () {});
     } else if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(function () { say("لینک کپی شد."); }, function () { say(url); });
-    } else { say(url); }
+      navigator.clipboard.writeText(text).then(function () { say("متن و لینک کپی شد."); }, function () { say(text); });
+    } else { say(text); }
   });
 })();
 </script>
