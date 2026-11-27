@@ -112,8 +112,8 @@
   <section class="panel">
     <details>
       <summary>دایره‌های صفحه‌های من</summary>
-      <label for="plates">تعداد سوراخ هر دایره، با ویرگول جدا کن</label>
-      <input id="plates" type="text" inputmode="numeric" autocomplete="off" dir="ltr">
+      <label for="plates">تعداد سوراخ هر دایره، با فاصله، نقطه یا خط تیره جدا کن</label>
+      <input id="plates" type="text" inputmode="text" autocomplete="off" dir="ltr">
       <p class="hint">پیش‌فرض صفحه‌های رایج است. با صفحه‌های خودت عوض کن؛ در همین مرورگر ذخیره می‌شود.</p>
       <button type="button" class="reset" id="reset">برگرداندن به پیش‌فرض</button>
     </details>
@@ -141,7 +141,7 @@
   function gcd(a, b) { return b ? gcd(b, a % b) : a; }
   function parsePlates(s) {
     var seen = {}, out = [];
-    norm(s).split(/[,\s]+/).forEach(function (t) {
+    norm(s).split(/[^0-9]+/).forEach(function (t) {
       var v = parseInt(t, 10);
       if (v > 1 && !seen[v]) { seen[v] = 1; out.push(v); }
     });

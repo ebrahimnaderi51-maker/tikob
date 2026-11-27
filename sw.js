@@ -1,5 +1,5 @@
 // Offline cache for the dividing-head calculator. Bump CACHE when files change.
-const CACHE = "tikob-v2";
+const CACHE = "tikob-v3";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
